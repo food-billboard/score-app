@@ -92,7 +92,7 @@ const Action = (props: {
   }, [templateActiveKey]);
 
   const onActiveKeyChange = useCallback(
-    (index: number) => {
+    (index) => {
       const activeKey = TABS_LIST[index];
       setTemplateActiveKey(activeKey);
 
@@ -200,7 +200,8 @@ const Action = (props: {
               </View>
             </Tabs.TabPane>
             <Tabs.TabPane
-              title={templateScore !== 0 ? '未完成' : '不评分'}
+              // title={templateScore !== 0 ? '未完成' : '不评分'}
+              title={'未完成'}
               key="DEAL"
             >
               <View className={styles['action-content']}>

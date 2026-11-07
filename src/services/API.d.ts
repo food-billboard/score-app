@@ -150,7 +150,19 @@ declare namespace API_SCORE {
   export type PostScoreExchangeMemoryParams = {
     target_user: string;
     award: string;
+    exchange_count: number
   };
+
+  export type GetScoreExchangeCheckParams = PostScoreExchangeMemoryParams
+
+  export type GetScoreExchangeCheckData = {
+    _id: string 
+    inventory: string 
+    exchange_score: string 
+    award_cycle: string 
+    award_cycle_count: string 
+    errMsg: string 
+  }
 
   export type CheckScoreExchangeMemoryParams = {
     _id: string;

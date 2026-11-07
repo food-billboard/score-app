@@ -34,6 +34,14 @@ export const postScoreExchangeMemory = (data: API_SCORE.PostScoreExchangeMemoryP
   });
 };
 
+// 兑换验证
+export const getScoreExchangeCheck = (params: API_SCORE.GetScoreExchangeCheckParams) => {
+  return request('/api/manage/score/memory/exchange/check', {
+    method: 'GET',
+    params
+  });
+};
+
 // 兑换记录
 export const getExchangeMemoryList = (params: API_SCORE.GetExchangeMemoryListParams) => {
   return request<API_SCORE.GetListResponse<API_SCORE.GetExchangeMemoryListData>>('/api/manage/score/memory/exchange', {

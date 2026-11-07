@@ -32,7 +32,7 @@ const Page = (props: { children?: any; onBack?: false | (() => void) }) => {
       if (!countUpInstance.current) {
         countUpInstance.current = new CountUp(
           countupViewRef.current as any,
-          0,
+          getUserInfoData().score || 0,
           {
             duration: 2,
             separator: ''
@@ -44,6 +44,7 @@ const Page = (props: { children?: any; onBack?: false | (() => void) }) => {
         countUpInstance.current.start();
       }
     };
+    update()
     Event.addListener('update', listener);
 
     return () => {

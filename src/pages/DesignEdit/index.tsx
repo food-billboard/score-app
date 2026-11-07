@@ -142,7 +142,7 @@ const DesignEdit = () => {
                 </Button>
               )}
               <Button nativeType="submit" type="primary">
-                提交
+                确定
               </Button>
             </View>
           }
