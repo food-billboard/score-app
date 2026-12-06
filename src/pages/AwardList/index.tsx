@@ -38,12 +38,13 @@ const AwardList = () => {
   const currentPage = useRef(0);
   const reactionRef = useRef<ReactionRef>(null);
 
-  async function fetchData() {
+  async function fetchData(params?: Partial<API_SCORE.GetScoreAwardParams>) {
     return getScoreAward({
       currPage: currentPage.current,
       pageSize: 999,
       content: getContent(),
       enable: 'ENABLE',
+      ...params
     }).then((data) => {
       const result =
         currentPage.current === 0
@@ -82,6 +83,12 @@ const AwardList = () => {
               placeholder="请输入内容"
               value={content}
               onChange={setContent}
+              onClear={() => {
+                currentPage.current = 0;
+                fetchData({
+                  content: ''
+                });
+              }}
             />
           </View>
           <View className={styles.right}>

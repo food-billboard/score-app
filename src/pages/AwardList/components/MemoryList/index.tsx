@@ -43,6 +43,7 @@ const Action = forwardRef<
     Taro.showModal({
       title: '提示',
       content: '是否确认核销？',
+      confirmColor: '#00d86a',
       success: () => {
         checkScoreExchangeMemory({
           _id,
@@ -60,6 +61,7 @@ const Action = forwardRef<
     Taro.showModal({
       title: '提示',
       content: '是否确认取消核销？',
+      confirmColor: '#00d86a',
       success: () => {
         checkScoreExchangeMemory({
           _id,
@@ -97,10 +99,10 @@ const Action = forwardRef<
           {!!value && <Item value={value} type={type} />}
         </View>
         {type == 0 && (
-          <View className={styles['action-footer']}>
+          <View className={classnames(styles['action-footer'], styles['action-footer-flex'])}>
             {!isUserSide() && (
               <Button
-                style={{ marginBottom: '0.5rem' }}
+                style={{ flex: 1, marginRight: '1rem' }}
                 shape="round"
                 block
                 onClick={handleCheck}
@@ -110,11 +112,12 @@ const Action = forwardRef<
               </Button>
             )}
             <Button
-              fill="none"
+              fill="solid"
               shape="round"
               block
               onClick={handleCancel}
               type="warning"
+              style={{ flex: 1 }}
             >
               撤销兑换
             </Button>
@@ -214,7 +217,7 @@ const MemoryList = (props: {
     return getExchangeMemoryList({
       currPage: currentPage.current,
       pageSize: 10,
-      checked: tabIndex === 1
+      checked: tabIndex === 0 ? null : true
     }).then((data) => {
       const result =
         currentPage.current === 0

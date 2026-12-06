@@ -86,7 +86,7 @@ declare namespace API_SCORE {
 
   export type GetExchangeMemoryListParams = {
     content?: string;
-    checked?: boolean;
+    checked?: boolean | null;
     check_start_date?: string;
     check_end_date?: string;
     start_date?: string;
